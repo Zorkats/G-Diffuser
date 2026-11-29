@@ -2470,6 +2470,17 @@ void GdxMenu::RegisterMenu() {
                   .CustomFunction([](WidgetInfo&) { DrawContinueCupEntry(); })
                   .SearchTerms("continue cup resume grand prix gp save saved progress boundary"));
 
+    // Issue #68. Read by gdx_infinite_lives in decomp/src/game/racer.c, Grand Prix only.
+    AddWidget("Enhancements", "Gameplay", SECTION_COLUMN_1,
+              WidgetInfo{ .name = "Infinite lives", .cVar = "gEnhancements.Gameplay.InfiniteLives",
+                          .type = GdxUI::WIDGET_CVAR_CHECKBOX }
+                  .Options(UIWidgets::CheckboxOptions().DefaultValue(false).Tooltip(
+                      "Grand Prix never takes a spare machine: retiring, and Retry or Settings in the\n"
+                      "pause menu, cost nothing, so a cup never ends in GAME OVER.\n"
+                      "Split-screen Grand Prix too. Off by default."))
+                  .ModifiedMarker()
+                  .SearchTerms("infinite lives unlimited continues spare machines game over grand prix gp cheat"));
+
     // ═════════════════════════════════════════════════════════════════════════════════════════
     // ENHANCEMENTS -> Mouse
     // ═════════════════════════════════════════════════════════════════════════════════════════
