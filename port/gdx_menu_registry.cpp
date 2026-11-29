@@ -1335,8 +1335,9 @@ void GdxMenu::RegisterMenu() {
                     "online discord rich presence status privacy leaderboard ghost upload download netplay spectator");
     AddSidebarEntry("Online", "Profile", 1,
                     "online player profile name author edited by creator colour color machine identity");
-    AddSidebarEntry("Online", "LAN Lobby", 1,
-                    "online lan lobby local network room host join ip address port chat ready players netplay");
+    AddSidebarEntry("Online", "G-NET", 1,
+                    "online g-net gnet lan lobby local network room host join ip address port chat ready players "
+                    "netplay");
 
     AddSidebarEntry("Dev Tools", "General", 1,
                     "developer multi viewport tools gates logging diagnostics behavior overrides "
@@ -3358,8 +3359,8 @@ void GdxMenu::RegisterMenu() {
                   .CustomFunction([](WidgetInfo&) { GdxProfilePage_Draw(); })
                   .SearchTerms("player profile name author edited by creator colour color machine"));
 
-    // ONLINE -> LAN Lobby (gdx_lan_lobby_page.cpp, O2). No socket opens until the player hosts, searches or joins.
-    AddWidget("Online", "LAN Lobby", SECTION_COLUMN_1,
+    // ONLINE -> G-NET (gdx_lan_lobby_page.cpp, O2). No socket opens until the player hosts, searches or joins.
+    AddWidget("Online", "G-NET", SECTION_COLUMN_1,
               WidgetInfo{ .name = "LAN lobby", .type = GdxUI::WIDGET_CUSTOM }
                   .CustomFunction([](WidgetInfo&) { GdxLanLobbyPage_Draw(); })
                   .SearchTerms("lan lobby local network room host join ip address port chat ready netplay"));
@@ -3424,10 +3425,6 @@ void GdxMenu::RegisterMenu() {
               WidgetInfo{ .name = "Leaderboards (per course)", .type = GdxUI::WIDGET_COMING_SOON });
     AddWidget("Online", "Overview", SECTION_COLUMN_1,
               WidgetInfo{ .name = "Ghost upload / download", .type = GdxUI::WIDGET_COMING_SOON });
-    AddWidget("Online", "Overview", SECTION_COLUMN_1,
-              WidgetInfo{ .name = "Online racing (after decision gate)", .type = GdxUI::WIDGET_COMING_SOON });
-    AddWidget("Online", "Overview", SECTION_COLUMN_1,
-              WidgetInfo{ .name = "Spectator / director cam", .type = GdxUI::WIDGET_COMING_SOON });
 
     // ═════════════════════════════════════════════════════════════════════════════════════════
     // DEV TOOLS -> General
