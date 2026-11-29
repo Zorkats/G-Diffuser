@@ -43,6 +43,7 @@
 #include "gdx_machine_capture_runtime.h"
 #include "gdx_lan_lobby_page.h"
 #include "gdx_profile_page.h"
+#include "gdx_cpu_speed.h"
 #include "gdx_export_page.h"
 
 #include <imgui.h>
@@ -383,6 +384,33 @@ void DrawMachineStatsEditor() {
 // F3 custom grid: skin dropdown labels; index 0 = random, 1-4 = the machine's stock colors.
 const char* const kGridSkinNames[GDX_CUSTOM_GRID_SKIN_COUNT + 1] = { "Random", "Color 1", "Color 2", "Color 3",
                                                                      "Color 4" };
+
+// CPU speed for the active ROM hack (gdx_cpu_speed.h): a checkbox and slider for the hack's own
+// value, shown only while a hack is loaded. 0 in the CVar means the global CPU speed option applies.
+void DrawHackCpuSpeed() {
+    const char* cvar = gdx_cpu_speed_hack_cvar();
+    if (cvar == nullptr) {
+        return; // no ROM hack active: the global option is the only one
+    }
+    int pct = CVarGetInteger(cvar, 0);
+    bool useOwn = pct > 0;
+    if (ImGui::Checkbox("Own CPU speed for this ROM hack", &useOwn)) {
+        CVarSetInteger(cvar, useOwn ? CVarGetInteger("gEnhancements.Gameplay.CpuSpeed", 100) : 0);
+        CVarSave();
+    }
+    if (ImGui::IsItemHovered()) {
+        ImGui::SetTooltip("Remembered for the active ROM hack only, and used instead of\n"
+                          "CPU speed (%%) while that hack is loaded.");
+    }
+    if (useOwn) {
+        pct = CVarGetInteger(cvar, 100);
+        ImGui::SetNextItemWidth(240.0f);
+        if (ImGui::SliderInt("Hack CPU speed (%)", &pct, GDX_CPU_SPEED_MIN, GDX_CPU_SPEED_MAX)) {
+            CVarSetInteger(cvar, pct);
+            CVarSave();
+        }
+    }
+}
 
 // F3 custom grid: one row per grid slot, in starting-grid order. Slot 0 is the player's own
 // machine (read-only; func_80089800 never overrides it); slots 1-29 take a character (Random
@@ -2362,6 +2390,30 @@ void GdxMenu::RegisterMenu() {
                                         "sets it to 100% on that course."))
                   .ModifiedMarker()
                   .SearchTerms("ai cpu opponent aggressive attack combat difficulty mutator"));
+
+    // CPU speed (%): Cpu_GenerateInputs (ovl_i3/cpu.c) scales the CPU's commanded speed and
+    // racer.c its drive force, so CPUs accelerate harder and reach a higher top speed. 100 = stock.
+    AddWidget("Enhancements", "Gameplay", SECTION_COLUMN_1,
+              WidgetInfo{ .name = "CPU speed (%)", .cVar = "gEnhancements.Gameplay.CpuSpeed",
+                          .type = GdxUI::WIDGET_CVAR_SLIDER_INT }
+                  .Options(UIWidgets::IntSliderOptions()
+                               .Min(GDX_CPU_SPEED_MIN)
+                               .Max(GDX_CPU_SPEED_MAX)
+                               .DefaultValue(100)
+                               .ShowButtons(false)
+                               .LabelPosition(UIWidgets::LabelPositions::Near)
+                               .Tooltip("How fast CPU racers drive in every mode. 100% = stock.\n"
+                                        "Above 100% they accelerate harder, reach a higher top speed\n"
+                                        "and aim for a faster finish; below 100% they are slower.\n"
+                                        "A ROM hack can keep its own value (option below)."))
+                  .ModifiedMarker()
+                  .SearchTerms("ai cpu opponent speed fast faster difficulty rubber band rom hack climax"));
+
+    // Per-hack CPU speed: shown while a ROM hack is active. 0 = use the CPU speed option above.
+    AddWidget("Enhancements", "Gameplay", SECTION_COLUMN_1,
+              WidgetInfo{ .name = "CPU speed for this ROM hack", .type = GdxUI::WIDGET_CUSTOM }
+                  .CustomFunction([](WidgetInfo&) { DrawHackCpuSpeed(); })
+                  .SearchTerms("ai cpu opponent speed rom hack climax per hack"));
 
     // Read when each X Cup course loads, so the race lockout keeps a course from changing under it.
     AddWidget("Enhancements", "Gameplay", SECTION_COLUMN_1,
