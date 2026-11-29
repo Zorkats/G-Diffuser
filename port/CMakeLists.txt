@@ -495,7 +495,7 @@ gdx_add_main_target(G-Diffuser
     gdx_net_online.cpp             # O5.10 the directory's transport, settings and the room listing driver
     gdx_net_friend_store.cpp       # O7.4 the friend list file, through the recovery writer
     gdx_lan_lobby.cpp              # O2 lobby worker thread that owns the socket
-    gdx_lan_lobby_page.cpp         # Online > LAN Lobby menu page
+    gdx_lan_lobby_page.cpp         # Online > G-NET menu page
     gdx_menu_words.c               # Menu row labels composed at runtime from words of the stock menu textures
     gdx_save_import.c              # Emulator cartridge save to native fzerox.sav image (pure C)
     gdx_save_import_stage.cpp      # Stages that image beside the save; sram_buffer applies it next launch

@@ -97,6 +97,8 @@ static const GdxNetRuleEntry kRules[] = {
     { G "SaveCupProgress", GDX_NET_RULE_NOT_IN_ROOM, GDX_NET_RULE_SCANNED, NULL,
       "Grand Prix only; a room race writes no saves" },
     { G "SkippableEnding", GDX_NET_RULE_NOT_IN_ROOM, GDX_NET_RULE_SCANNED, NULL, "Grand Prix ending only" },
+    { G "InfiniteLives", GDX_NET_RULE_NOT_IN_ROOM, GDX_NET_RULE_SCANNED, NULL,
+      "Grand Prix only (gdx_infinite_lives in racer.c); a room races in Practice mode" },
     { "gEnhancements.Multiplayer.SplitGrandPrix", GDX_NET_RULE_NOT_IN_ROOM, GDX_NET_RULE_SCANNED, NULL,
       "split-screen Grand Prix only" },
     { "gEnhancements.Multiplayer.SplitGrandPrixField", GDX_NET_RULE_NOT_IN_ROOM, GDX_NET_RULE_SCANNED, NULL,

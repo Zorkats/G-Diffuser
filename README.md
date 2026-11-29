@@ -189,7 +189,7 @@ Options live in the enhancement menu, which opens with **F1**. Editing tools are
   position on your Discord profile, with per-field privacy toggles so you choose exactly what is
   visible (`gEnhancements.Online.DiscordPresence`).
 - **G-NET card:** the main menu shows its modes in a 3x3 grid with a ninth card, G-NET, that opens
-  **Online > LAN Lobby**. Card art by Heebeejeebees.
+  the G-NET room screen. Card art by Heebeejeebees.
 - **Developer tools:** live Stats, an optional top-right FPS/frame-time overlay, a command
   Console, and the Fast3D graphics debugger under **Dev Tools**.
 

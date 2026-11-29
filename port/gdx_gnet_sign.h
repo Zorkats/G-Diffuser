@@ -1,7 +1,7 @@
 /* port/gdx_gnet_sign.h -- the G-NET main menu card (plan item O2-9), composed from the player's own mode signs.
  * Copyright (c) Zorkats
  *
- * The ninth card of the main menu opens Online > LAN Lobby. Its art, by Heebeejeebees, is a stock mode sign with
+ * The ninth card of the main menu opens the G-NET room screen. Its art, by Heebeejeebees, is a stock mode sign with
  * new text and colours, so it is ROM-derived and must not live in this repository. port/gdx_gnet_sign_map.c,
  * written by tools/gen_gnet_sign.py, holds only where each pixel comes from in the eight stock signs, plus the
  * colours no stock sign has. The card is rebuilt from the loaded sign textures, so a ROM hack that repaints the
