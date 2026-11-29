@@ -385,12 +385,8 @@ void DrawMachineStatsEditor() {
 const char* const kGridSkinNames[GDX_CUSTOM_GRID_SKIN_COUNT + 1] = { "Random", "Color 1", "Color 2", "Color 3",
                                                                      "Color 4" };
 
-// F3 custom grid: one row per grid slot, in starting-grid order. Slot 0 is the player's own
-// machine (read-only; func_80089800 never overrides it); slots 1-29 take a character (Random
-// + all 30 machines -- duplicates and the player's own machine are legal, matching VS mode)
-// and a skin (Random + 4 colors). The roster is one compact string CVar parsed by
-// gdx_custom_grid.c; the CVar is re-parsed every frame so console edits show up live, and an
-// empty string means the feature is off (stock shuffled grid).
+// CPU speed for the active ROM hack (gdx_cpu_speed.h): a checkbox and slider for the hack's own
+// value, shown only while a hack is loaded. 0 in the CVar means the global CPU speed option applies.
 void DrawHackCpuSpeed() {
     const char* cvar = gdx_cpu_speed_hack_cvar();
     if (cvar == nullptr) {
@@ -416,6 +412,12 @@ void DrawHackCpuSpeed() {
     }
 }
 
+// F3 custom grid: one row per grid slot, in starting-grid order. Slot 0 is the player's own
+// machine (read-only; func_80089800 never overrides it); slots 1-29 take a character (Random
+// + all 30 machines -- duplicates and the player's own machine are legal, matching VS mode)
+// and a skin (Random + 4 colors). The roster is one compact string CVar parsed by
+// gdx_custom_grid.c; the CVar is re-parsed every frame so console edits show up live, and an
+// empty string means the feature is off (stock shuffled grid).
 void DrawCustomGrid() {
     static const char* sGridCharNames[GDX_CUSTOM_GRID_SLOTS + 1] = { nullptr };
 

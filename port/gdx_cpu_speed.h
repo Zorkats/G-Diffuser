@@ -1,11 +1,12 @@
 /* port/gdx_cpu_speed.h -- CPU speed (%) enhancement.
  *
- * Scales the CPU racers' commanded speed (Cpu_GenerateInputs, ovl_i3/cpu.c) and their drive force
- * (racer.c), so they accelerate harder and reach a higher top speed. Human racers are untouched.
- * Meant for ROM hacks whose authors made the CPUs faster in code, which G-Diffuser never runs.
+ * Scales the CPU racers' pace targets (Cpu_GenerateInputs, ovl_i3/cpu.c), and their commanded
+ * speed and drive force where racer.c reads them, so they accelerate harder and reach a higher top
+ * speed above 100% and drive slower below it. Human racers are untouched. Meant for ROM hacks whose
+ * authors made the CPUs faster in code, which G-Diffuser never runs.
  *
  * CVars:
- *   gEnhancements.Gameplay.CpuSpeed          (int, 100): percent, 100 to 200, every mode.
+ *   gEnhancements.Gameplay.CpuSpeed          (int, 100): percent, 50 to 200, every mode.
  *   gEnhancements.Hacks.CpuSpeed.<hackname>  (int, 0):   percent for one ROM hack (the sanitised
  *                                                         basename latched at boot); 0 = use the
  *                                                         global value.
