@@ -50,6 +50,8 @@ void gdx_meta_view_editor_saved(void) {
     GdxCourseMeta meta;
     int rc;
 
+    /* Course Edit can be the first stop after boot, before any menu has loaded the stores this reads. */
+    gdx_course_boot();
     if (!gdx_course_state_edit_file_id(courseId, sizeof(courseId))) {
         return;
     }
@@ -71,7 +73,8 @@ void gdx_meta_view_editor_saved(void) {
 }
 
 int gdx_meta_view_editor_has_author(void) {
-    /* The same test gdx_meta_apply_editor_save makes before it writes a name. */
+    /* The same test gdx_meta_apply_editor_save makes before it writes a name, on the loaded profile store. */
+    gdx_course_boot();
     return gdx_meta_name_ok(gdx_profile_state_active_name());
 }
 

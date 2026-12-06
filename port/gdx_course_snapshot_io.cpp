@@ -147,12 +147,17 @@ extern "C" int gdx_snapshot_load(unsigned short directory, const char* name, con
     if (!base || !runtime) {
         return 0;
     }
-    return repository([&](Backend& files) {
+    const int loaded = repository([&](Backend& files) {
         Generation g;
         return identity(g, directory, name, extension) &&
             loadState(files, g, Bytes(static_cast<const unsigned char*>(base),
                                      static_cast<const unsigned char*>(base) + BaseBytes), runtime) == Result::Ok;
     });
+    if (!loaded) {
+        gdx_port_logf("[snapshot] %s.%s: no usable snapshot in the recovery folder, so the course reads as missing.\n",
+                      name ? name : "?", extension ? extension : "?");
+    }
+    return loaded;
 }
 
 extern "C" int gdx_snapshot_prepare(unsigned short directory, const char* name, const char* extension,
